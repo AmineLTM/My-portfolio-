@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amine LTM | Copywriter Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=Inconsolata:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ─── RESET & BASE ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0a0b0f;
+  --bg2:       #0f1116;
+  --bg3:       #13151c;
+  --surface:   #161820;
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.04);
+  --gold:      #b8995a;
+  --gold2:     #d4b476;
+  --gold-dim:  rgba(184,153,90,0.15);
+  --white:     #f0ede8;
+  --mid:       #9a9590;
+  --muted:     #5a5750;
+  --tag-hook:     #3d6b5a;
+  --tag-agitate:  #6b3d3d;
+  --tag-solution: #3d4f6b;
+  --tag-proof:    #4f3d6b;
+  --tag-cta:      #6b5a3d;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ─────────────────────────────────────── */
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(184,153,90,0.4);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.12s ease;
+}
+
+/* ─── PROGRESS BAR ──────────────────────────────────────── */
+#progress {
+  position: fixed; top: 0; left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  z-index: 9997;
+  transition: width 0.08s linear;
+}
+
+/* ─── GRAIN OVERLAY ─────────────────────────────────────── */
+.grain {
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9996;
+  opacity: 0.5;
+}
+
+/* ─── NAV ───────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 60px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border2);
+  background: rgba(10,11,15,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  color: var(--white);
+}
+.nav-logo span { color: var(--gold); font-style: italic; }
+
+.nav-tag {
+  font-family: 'Inconsolata', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ─── HERO ──────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* grid lines */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* golden glow */
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(184,153,90,0.06) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: 'Inconsolata', monospace;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 16px;
+  opacity: 0; animation: up 0.9s 0.3s ease forwards;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 40px; height: 1px; background: var(--gold);
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(80px, 15vw, 180px);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  opacity: 0; animation: up 1s 0.5s ease forwards;
+}
+
+.hero-h1 em {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+  font-size: 0.48em;
+  letter-spacing: 0.02em;
+  margin-top: 8px;
+}
+
+.hero-meta {
+  margin-top: 60px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  opacity: 0; animation: up 0.9s 0.8s ease forwards;
+}
+
+.hero-name {
+  font-family: 'Inconsolata', monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.35);
+}
+
+.hero-year {
+  font-family: 'Inconsolata', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+}
+
+/* scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  opacity: 0; animation: fadeIn 1s 1.4s ease forwards;
+}
+.scroll-hint span {
+  font-family: 'Inconsolata', monospace;
+  font-size: 9px; letter-spacing: 0.3em;
+  color: var(--muted); text-transform: uppercase;
+}
+.scroll-arrow {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  animation: scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 0.3; transform: scaleY(0.8); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ─── ABOUT ─────────────────────────────────────────────── */
+.about {
+  padding: 140px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-left {
+  position: sticky;
+  top: 100px;
+}
+
+.section-number {
+  font-family: 'Inconsolata', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-number::before {
+  content: ''; display: block;
+  width: 24px; height: 1px; background: var(--gold);
+}
+
+.about-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.about-heading em {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.about-content {
+  padding-top: 8px;
+}
+
+.about-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold2);
+  line-height: 1.5;
+  margin-bottom: 36px;
+  border-left: 2px solid var(--gold);
+  padding-left: 24px;
+}
+
+.about-body {
+  font-size: 15px;
+  color: var(--mid);
+  line-height: 1.9;
+}
+.about-body p + p { margin-top: 18px; }
+.about-body strong { color: var(--white); font-weight: 600; }
+
+/* ─── DIVIDER ────────────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+  margin: 0 60px;
+}
+
+/* ─── WORK SECTION ──────────────────────────────────────── */
+.work-section {
+  padding: 120px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.work-header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 80px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.work-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 48px;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.work-heading em { font-style: italic; color: var(--gold); }
+
+.work-count {
+  font-family: 'Inconsolata', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ─── AD CARD ────────────────────────────────────────────── */
+.ad-card {
+  margin-bottom: 60px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+.ad-card:hover { border-color: rgba(184,153,90,0.25); }
+
+.ad-card-top {
+  padding: 32px 40px;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ad-card-num {
+  font-family: 'Inconsolata', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+}
+
+.ad-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  flex: 1;
+}
+
+.ad-card-type {
+  font-family: 'Inconsolata', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(184,153,90,0.3);
+  padding: 5px 14px;
+  white-space: nowrap;
+}
+
+/* blocks inside card */
+.ad-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 680px) {
+  .ad-blocks { grid-template-columns: 1fr; }
+}
+
+.ad-block {
+  padding: 32px 36px;
+  border-right: 1px solid var(--border2);
+  border-bottom: 1px solid var(--border2);
+}
+.ad-block:nth-child(2n) { border-right: none; }
+
+.ad-block.full {
+  grid-column: 1 / -1;
+  border-right: none;
+  border-bottom: none;
+  background: var(--surface);
+}
+
+.ad-block:nth-last-child(2):not(.full),
+.ad-block:last-child:not(.full) {
+  border-bottom: none;
+}
+
+.block-label {
+  font-family: 'Inconsolata', monospace;
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: inline-flex; align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.label-hook     { background: rgba(61,107,90,0.2);  color: #7dbfa6; border: 1px solid rgba(61,107,90,0.4); }
+.label-agitate  { background: rgba(107,61,61,0.2);  color: #bf7d7d; border: 1px solid rgba(107,61,61,0.4); }
+.label-solution { background: rgba(61,79,107,0.2);  color: #7d9abf; border: 1px solid rgba(61,79,107,0.4); }
+.label-proof    { background: rgba(79,61,107,0.2);  color: #9a7dbf; border: 1px solid rgba(79,61,107,0.4); }
+.label-cta      { background: rgba(107,90,61,0.2);  color: #bfa87d; border: 1px solid rgba(107,90,61,0.4); }
+
+.block-text {
+  font-size: 14px;
+  color: #7a7670;
+  line-height: 1.95;
+}
+.block-text p + p { margin-top: 10px; }
+.block-text strong { color: var(--white); font-weight: 600; }
+
+.cta-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 300;
+  color: var(--mid);
+  line-height: 1.7;
+}
+.cta-text strong { color: var(--white); font-weight: 600; }
+
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(184,153,90,0.35);
+  color: var(--gold2);
+  font-family: 'Inconsolata', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.cta-btn:hover {
+  background: rgba(184,153,90,0.25);
+  color: var(--gold);
+}
+.cta-btn svg { width: 14px; height: 14px; stroke: currentColor; }
+
+.ad-card-footer {
+  padding: 16px 40px;
+  border-top: 1px solid var(--border2);
+  background: var(--bg);
+  display: flex; align-items: center; gap: 10px;
+}
+.ad-card-footer a {
+  font-family: 'Inconsolata', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.ad-card-footer a:hover { color: var(--gold); }
+.footer-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 60px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+  background: var(--bg2);
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--white);
+}
+.footer-brand span { color: var(--gold); font-style: italic; }
+
+.footer-copy {
+  font-family: 'Inconsolata', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* staggered card blocks */
+.ad-block {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.ad-card.visible .ad-block:nth-child(1) { opacity:1; transform:none; transition-delay: 0.05s; }
+.ad-card.visible .ad-block:nth-child(2) { opacity:1; transform:none; transition-delay: 0.12s; }
+.ad-card.visible .ad-block:nth-child(3) { opacity:1; transform:none; transition-delay: 0.19s; }
+.ad-card.visible .ad-block:nth-child(4) { opacity:1; transform:none; transition-delay: 0.26s; }
+.ad-card.visible .ad-block:nth-child(5) { opacity:1; transform:none; transition-delay: 0.33s; }
+
+/* ─── CONTACT ────────────────────────────────────────────── */
+.contact-section {
+  padding: 160px 60px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+
+.contact-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(184,153,90,0.07) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.contact-inner {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-eyebrow {
+  font-family: 'Inconsolata', monospace;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  display: inline-flex; align-items: center; gap: 16px;
+}
+.contact-eyebrow::before,
+.contact-eyebrow::after {
+  content: ''; display: block;
+  width: 32px; height: 1px; background: var(--gold);
+}
+
+.contact-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(52px, 9vw, 110px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.contact-heading em {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.contact-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--mid);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto 56px;
+}
+
+.contact-email-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-email-label {
+  font-family: 'Inconsolata', monospace;
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-email-link {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3.5vw, 34px);
+  font-weight: 400;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  position: relative;
+  transition: color 0.3s ease;
+  padding-bottom: 6px;
+}
+.contact-email-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  transform: scaleX(0.4);
+  opacity: 0.5;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.contact-email-link:hover { color: var(--gold2); }
+.contact-email-link:hover::after { transform: scaleX(1); opacity: 1; }
+
+.contact-cta-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 40px;
+  padding: 16px 40px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(184,153,90,0.4);
+  color: var(--gold2);
+  font-family: 'Inconsolata', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.contact-cta-btn:hover {
+  background: rgba(184,153,90,0.2);
+  color: var(--gold);
+  border-color: rgba(184,153,90,0.7);
+}
+.contact-cta-btn svg { width: 14px; height: 14px; stroke: currentColor; flex-shrink: 0; }
+
+/* responsive */
+@media (max-width: 900px) {
+  nav, .hero, .work-section, footer { padding-left: 24px; padding-right: 24px; }
+  .about { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+  .about-left { position: static; }
+  .section-divider { margin: 0 24px; }
+  .work-section { padding: 80px 24px; }
+  .ad-card-top { flex-wrap: wrap; }
+  .ad-card-top, .ad-block { padding: 24px; }
+  .ad-card-footer { padding: 14px 24px; }
+  .contact-section { padding: 100px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="dot"></div>
+<div class="cursor-ring" id="ring"></div>
+<div id="progress"></div>
+<div class="grain"></div>
+
+<!-- ══ NAV ══════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">Amine <span>LTM</span></div>
+  <div class="nav-tag">Copywriter · 2026</div>
+</nav>
+
+<!-- ══ HERO ═════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">Copywriter Portfolio</div>
+  <h1 class="hero-h1">
+    PORT<br>FOLIO
+    <em>Amine LTM</em>
+  </h1>
+  <div class="hero-meta">
+    <div class="hero-name">Direct-Response Copywriter · Online Course Ads</div>
+    <div class="hero-year">2026</div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ════════════════════════════════════════════════ -->
+<section class="section-divider"></section>
+
+<section class="about reveal">
+  <div class="about-left">
+    <div class="section-number">01 — About</div>
+    <h2 class="about-heading">I'm<br>LTM<em>.</em></h2>
+  </div>
+  <div class="about-content">
+    <p class="about-intro">I don't just write words. I study people. How they think. What they fear. What they secretly want.</p>
+    <div class="about-body">
+      <p>A direct-response copywriter specializing in online course ads. And exactly what it takes to make them act.</p>
+      <p>Most copywriters spend hundreds of hours learning persuasion. <strong>I was born with it.</strong></p>
+      <p>I'm a fast learner, a deep thinker, and an obsessive analyzer — which means every ad I write is built on real human psychology.</p>
+      <p>And everything you see in this portfolio is <strong>100% self-made.</strong> Just the kind of copy that hits where it hurts and sells.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WORK ══════════════════════════════════════════════════ -->
+<section class="section-divider"></section>
+
+<div class="work-section">
+  <div class="work-header reveal">
+    <h2 class="work-heading">Work <em>Samples</em></h2>
+    <div class="work-count">02 — Projects / 05</div>
+  </div>
+
+  <!-- ── AD 1: BlueFx ─────────────────────────────────── -->
+  <div class="ad-card reveal">
+    <div class="ad-card-top">
+      <div class="ad-card-num">01</div>
+      <div class="ad-card-title">BlueFx Academy</div>
+      <div class="ad-card-type">Facebook Ad</div>
+    </div>
+    <div class="ad-blocks">
+
+      <div class="ad-block">
+        <div class="block-label label-hook">Hook</div>
+        <div class="block-text">
+          <p>Wake up. Work hard. Sleep. Wake up again.</p>
+          <p>Work. Work. Work.</p>
+          <p>And then What?</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-agitate">Agitate</div>
+        <div class="block-text">
+          <p>Does it feel good when people look down on you? When everyone you know is doing better and you're always last?</p>
+          <p>While the world moves forward and leaves you behind? Nobody got rich like this and deep down, you already know that.</p>
+          <p>This system was designed to keep you poor. And you don't even see it.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-solution">Solution</div>
+        <div class="block-text">
+          <p>Instead of throwing away the money you killed yourself for all month — throw it smart. So it comes back doubled.</p>
+          <p>Sounds like a dream? Or a myth. But with Trading, it's not.</p>
+          <p>Because all you need is to learn. Not guess.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-proof">Proof</div>
+        <div class="block-text">
+          <p>I'll take full responsibility for that learning.</p>
+          <p>I'll teach you how to read the market correctly. When it goes up. When it goes down. When to enter. When do not.</p>
+          <p>And especially where the traps are that destroy most traders.</p>
+        </div>
+      </div>
+
+      <div class="ad-block full">
+        <div class="block-label label-cta">Call to Action</div>
+        <div class="cta-text">
+          <p>This course won't be here forever. And neither will your chance to change this. Buy now, before your situation gets worse than it already is.</p>
+          <p>The decision is yours. Think carefully.</p>
+          <p><strong>Are you going to change your life — or stay exactly where you are?</strong></p>
+        </div>
+        <a class="cta-btn" href="https://bluefx-academy.teachable.com/p/beginner-forex-trading-a-comprehensive-self-guided-course" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Buy Now
+        </a>
+      </div>
+
+    </div>
+    <div class="ad-card-footer">
+      <div class="footer-dot"></div>
+      <a href="https://bluefx-academy.teachable.com/p/beginner-forex-trading-a-comprehensive-self-guided-course" target="_blank">bluefx-academy.teachable.com/p/beginner-forex-trading-a-comprehensive-self-guided-course</a>
+    </div>
+  </div>
+
+  <!-- ── AD 2: EDM Pro ────────────────────────────────── -->
+  <div class="ad-card reveal">
+    <div class="ad-card-top">
+      <div class="ad-card-num">02</div>
+      <div class="ad-card-title">EDM Pro — Selling Digital Products</div>
+      <div class="ad-card-type">Course Ad</div>
+    </div>
+    <div class="ad-blocks">
+
+      <div class="ad-block">
+        <div class="block-label label-hook">Hook</div>
+        <div class="block-text">
+          <p>Everyone wants to make money while they sleep.</p>
+          <p>And the truth is — it's actually possible.</p>
+          <p>But most people never figure out how. Or they quit before they even start.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-agitate">Agitate</div>
+        <div class="block-text">
+          <p>You've seen the TikToks. The YouTube videos. Everyone showing their "passive income." But the fact is — nobody gives you the real method for free.</p>
+          <p>Because as they paid for it and it made them pros, they will lure you too to buy courses to be like them. That is if they don't scam you.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-solution">Solution</div>
+        <div class="block-text">
+          <p>Instead of going to a market and selling your product yourself, why not put it online and let it sell automatically while your account grows?</p>
+          <p>That's digital product marketing. And I won't just teach you how to put your product online. I'll teach you how to target the right customers and hit the maximum number of sales.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-proof">Proof</div>
+        <div class="block-text">
+          <p>I can't control myself when I see all this misinformation and exploitation on the internet.</p>
+          <p>I was just like you — or worse. I bought everything. Read everything.</p>
+          <p>That's why I built this course. Comprehensive yet digestible. And not like any other courses — because it's also practical. You'll feel momentum from day one. And you can blame me personally if you don't make progress, as long as you're serious.</p>
+        </div>
+      </div>
+
+      <div class="ad-block full">
+        <div class="block-label label-cta">Call to Action</div>
+        <div class="cta-text">
+          <p>Register now before it's too late.</p>
+        </div>
+        <a class="cta-btn" href="https://elevateddigital.gumroad.com/l/sellingdigitalproductscours" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Sign up HERE
+        </a>
+      </div>
+
+    </div>
+    <div class="ad-card-footer">
+      <div class="footer-dot"></div>
+      <a href="https://elevateddigital.gumroad.com/l/sellingdigitalproductscours" target="_blank">elevateddigital.gumroad.com/l/sellingdigitalproductscours</a>
+    </div>
+  </div>
+
+  <!-- ── AD 3: Elevate Coaching ───────────────────────── -->
+  <div class="ad-card reveal">
+    <div class="ad-card-top">
+      <div class="ad-card-num">03</div>
+      <div class="ad-card-title">Elevate Coaching Academy</div>
+      <div class="ad-card-type">Course Ad</div>
+    </div>
+    <div class="ad-blocks">
+
+      <div class="ad-block">
+        <div class="block-label label-hook">Hook</div>
+        <div class="block-text">
+          <p>You're a fitness trainer with ambition.</p>
+          <p>And you want to build something profitable.</p>
+          <p>That's not impossible. Not even close.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-agitate">Agitate</div>
+        <div class="block-text">
+          <p>But right now you're selling your time and energy for a few dollars. No work. No pay.</p>
+          <p>Or worse — you dream of taking your passion online but think the market is saturated. That there's no room for you.</p>
+          <p>Trainers who think like that stay weak. And this new world has no place for them.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-solution">Solution</div>
+        <div class="block-text">
+          <p>If you want to become the modern, powerful coach — I'm here to show you how.</p>
+          <p>I'll teach you how to build an online coaching business from zero to your first client. How to attract clients, sell to them, and keep them coming back.</p>
+          <p>Scripts, documents, and tools — ready to use from day one. Nutrition and training knowledge that gets your clients real results. An income that doesn't depend on you showing up physically.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-proof">Proof</div>
+        <div class="block-text">
+          <p>This isn't theory.</p>
+          <p>Everything in this course came from building a real six-figure fitness business from scratch. And serving 1,300+ fitness clients.</p>
+        </div>
+      </div>
+
+      <div class="ad-block full">
+        <div class="block-label label-cta">Call to Action</div>
+        <div class="cta-text">
+          <p>Be free. Make good money from anywhere in the world. Impact lives at scale.</p>
+          <p>And prove to yourself and everyone else that you built something real with your own hands.</p>
+          <p><strong>Wake up and live the life you actually want.</strong></p>
+        </div>
+        <a class="cta-btn" href="https://fearstofit.teachable.com/p/elevate" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Start here. Buy the course now
+        </a>
+      </div>
+
+    </div>
+    <div class="ad-card-footer">
+      <div class="footer-dot"></div>
+      <a href="https://fearstofit.teachable.com/p/elevate" target="_blank">fearstofit.teachable.com/p/elevate</a>
+    </div>
+  </div>
+
+  <!-- ── AD 4: Gym Business Secrets ──────────────────── -->
+  <div class="ad-card reveal">
+    <div class="ad-card-top">
+      <div class="ad-card-num">04</div>
+      <div class="ad-card-title">Gym Business Secrets</div>
+      <div class="ad-card-type">Course Ad</div>
+    </div>
+    <div class="ad-blocks">
+
+      <div class="ad-block">
+        <div class="block-label label-hook">Hook</div>
+        <div class="block-text">
+          <p>You became a personal trainer to change lives.</p>
+          <p>But somewhere along the way, you became an employee of your own passion.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-agitate">Agitate</div>
+        <div class="block-text">
+          <p>You wake up, check your schedule, and your entire day is already sold. Hour by hour. Client by client. And if one cancels, so does your income.</p>
+          <p>You've thought about opening your own gym. But then the voice comes: "I don't have the money. I don't know how. What if I fail?"</p>
+          <p>So you go back to training someone else's body while someone else builds the business you should own.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-solution">Solution</div>
+        <div class="block-text">
+          <p>What if the only thing standing between you and your own gym was a blueprint? Not a business degree. Not investors. Not years of trial and error.</p>
+          <p>Just the exact steps taken by someone who went from zero to owning one of Malaysia's most awarded fitness studios. Before age 30. With no business background.</p>
+          <p>On this course you'll learn how to build your concept, find the right partner, pitch investors, hire your team, and dominate your market — without risking everything you have.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-proof">Proof</div>
+        <div class="block-text">
+          <p>1,300+ clients served.</p>
+          <p>Multiple six figures built from scratch.</p>
+          <p>Award-winning studio. Real people. Real results.</p>
+        </div>
+      </div>
+
+      <div class="ad-block full">
+        <div class="block-label label-cta">Call to Action</div>
+        <div class="cta-text">
+          <p>You didn't get into fitness to stay small.</p>
+          <p>Stop training in someone else's gym.</p>
+          <p><strong>Go build your own.</strong></p>
+        </div>
+        <a class="cta-btn" href="https://fitness-entrepreneur-masterclass.teachable.com" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Enroll in Gym Business Secrets
+        </a>
+      </div>
+
+    </div>
+    <div class="ad-card-footer">
+      <div class="footer-dot"></div>
+      <a href="https://fitness-entrepreneur-masterclass.teachable.com" target="_blank">fitness-entrepreneur-masterclass.teachable.com</a>
+    </div>
+  </div>
+
+  <!-- ── AD 5: Gumroad Academy ────────────────────────── -->
+  <div class="ad-card reveal">
+    <div class="ad-card-top">
+      <div class="ad-card-num">05</div>
+      <div class="ad-card-title">Gumroad Academy</div>
+      <div class="ad-card-type">Course Ad</div>
+    </div>
+    <div class="ad-blocks">
+
+      <div class="ad-block">
+        <div class="block-label label-hook">Hook</div>
+        <div class="block-text">
+          <p>You've been "about to launch your course" for 6 months now.</p>
+          <p>The idea is ready. The knowledge is there.</p>
+          <p>But every time you sit down — the tech wins.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-agitate">Agitate</div>
+        <div class="block-text">
+          <p>You open your laptop full of motivation. Then come the questions. Which platform? Which tool? Which format?</p>
+          <p>One hour later you've watched 4 tutorials, opened 6 tabs — and created nothing. So you close the laptop. And tell yourself: "I'll start next week."</p>
+          <p>Next week never comes. Meanwhile, someone with half your knowledge just launched their course. And charged $97 for it.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-solution">Solution</div>
+        <div class="block-text">
+          <p>Gumroad Academy cuts through all of it. No endless research. No tech overwhelm. No more waiting.</p>
+          <p>One roadmap. One platform. One human walking you through every single click — live, on screen, in real time.</p>
+          <p>From your first idea to a published, sellable course. Faster than you think.</p>
+        </div>
+      </div>
+
+      <div class="ad-block">
+        <div class="block-label label-proof">Proof</div>
+        <div class="block-text">
+          <p>Built by a creator who's launched multiple digital products in two languages.</p>
+          <p>Real walkthroughs. Real platform. Real published course used as a live example.</p>
+          <p>Checklist, tech stack, email sequences, affiliate setup — all included.</p>
+        </div>
+      </div>
+
+      <div class="ad-block full">
+        <div class="block-label label-cta">Call to Action</div>
+        <div class="cta-text">
+          <p>Your idea has been free long enough.</p>
+          <p><strong>It's time to put a price tag on it.</strong></p>
+        </div>
+        <a class="cta-btn" href="https://verollorcasmith.gumroad.com/l/digitalcourse" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Launch your course today
+        </a>
+      </div>
+
+    </div>
+    <div class="ad-card-footer">
+      <div class="footer-dot"></div>
+      <a href="https://verollorcasmith.gumroad.com/l/digitalcourse" target="_blank">verollorcasmith.gumroad.com/l/digitalcourse</a>
+    </div>
+  </div>
+
+</div><!-- /work-section -->
+
+<!-- ══ CONTACT ══════════════════════════════════════════════ -->
+<section class="section-divider"></section>
+
+<section class="contact-section reveal">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div class="contact-eyebrow">03 — Let's Work Together</div>
+    <h2 class="contact-heading">
+      Let's<br><em>Work Together</em>
+    </h2>
+    <p class="contact-sub">Have a course or product that needs copy that actually converts? I'm one email away.</p>
+    <div class="contact-email-wrap">
+      <span class="contact-email-label">Reach out directly</span>
+      <a class="contact-email-link" href="mailto:amineltm8@gmail.com">amineltm8@gmail.com</a>
+      <a class="contact-cta-btn" href="mailto:amineltm8@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Send me an email
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-divider"></section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-brand">Amine <span>LTM</span></div>
+  <div class="footer-copy">© 2026 Amine LTM. All copywriting rights reserved.</div>
+</footer>
+
+<!-- ══ JS ════════════════════════════════════════════════════ -->
+<script>
+  // Custom cursor
+  const dot  = document.getElementById('dot');
+  const ring = document.getElementById('ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function loop() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    dot.style.left  = mx + 'px';
+    dot.style.top   = my + 'px';
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(loop);
+  })();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.transform = 'translate(-50%,-50%) scale(1.6)';
+      ring.style.borderColor = 'rgba(184,153,90,0.7)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.borderColor = 'rgba(184,153,90,0.4)';
+    });
+  });
+
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+    document.getElementById('progress').style.width = (p * 100) + '%';
+  });
+
+  // Intersection observer
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal, .ad-card').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
